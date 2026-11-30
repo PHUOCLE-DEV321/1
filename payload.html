@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Remote Log Payload HTML</title>
+</head>
+<body>
+  <div id="remote-log-box"><b>petelgeuse</b></div>
+  <script>
+    (() => {
+      const record = {
+        who: "petelgeuse",
+        ts: 1795945000000,
+        source: "remote-html"
+      };
+      try {
+        localStorage.setItem("gg_remote_log_payload", JSON.stringify(record));
+      } catch (_) {}
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "GG_REMOTE_HTML_LOADED", record }, "*");
+      }
+    })();
+  </script>
+</body>
+</html>
